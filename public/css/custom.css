@@ -1,0 +1,543 @@
+/* public/css/custom.css */
+
+/* --- Font Imports --- */
+/* You should include these in your project's main CSS or via a CDN */
+/* Or use local fallbacks if not using CDN/local assets */
+
+/* --- Color Variables --- */
+
+:root{
+    --primary-color: #009DDC;
+    --primary-blue: #009DDC;
+    --button-color: #009DDC; /* Used for the step badge */
+    --secondary-bg: #dbf6ff;
+    --text-heading: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    --text-paragraph: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    --radius-main: 0px; /* Standard corner radius */
+    --radius-cutout: 80px; /* Large radius for the distinctive shape */
+}
+
+/* --- Base Typography --- */
+body {
+    font-family: var(--text-paragraph);
+    color: var(--text-dark);
+}
+
+h1, h2, h3, h4, h5, h6, .display-4 {
+    font-family: var(--text-heading);
+    font-weight: 700;
+}
+
+/* --- Section Styling --- */
+.section-title-bg {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 3rem 0;
+}
+
+.section-title-bg .our-text {
+    display: flex; /* Allows the content (text) and pseudo-elements (lines) to align */
+    align-items: center; /* Vertically centers the text within the line */
+    justify-content: center;
+    position: relative; /* Needed for consistent behavior, though not strictly required for this exact design */
+    margin-bottom: 0.5rem; /* Adds space below "Our Work" */
+}
+
+.section-title-bg .our-text::before,
+.section-title-bg .our-text::after {
+    content: '';
+    display: block;
+    width: 50px; /* The requested length of the line */
+    height: 1px; /* Thickness of the line */
+    background-color: currentColor; /* Inherits the text color (white/light) */
+    margin: 0 8px; /* Adds a small gap between the line and the text */
+}
+
+.secondary-bg-section {
+    background-color: var(--secondary-bg);
+    padding: 3rem 0;
+}
+
+.text-primary-blue {
+    color: var(--primary-color) !important;
+}
+
+/* --- NEW STYLES FOR WHY ESSENTIAL SECTION --- */
+.section-subtitle {
+    position: relative;
+    padding-bottom: 5px;
+    font-size: 1rem;
+    color: var(--text-dark);
+}
+.section-subtitle small {
+    font-weight: 600;
+}
+.section-subtitle::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 50px;
+    height: 2px;
+    background-color: var(--primary-color);
+}
+
+.highlighted-quote {
+    border-left: 5px solid var(--primary-color);
+    padding-left: 20px;
+}
+.highlighted-quote p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #444;
+}
+
+.why-us-list {
+    list-style: none;
+    padding-left: 0;
+}
+.why-us-list li {
+    position: relative;
+    padding-left: 25px;
+    line-height: 1.8;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+.why-us-list li::before {
+    content: '\2022';
+    color: var(--button-color);
+    font-size: 1.2rem;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    line-height: 1;
+}
+
+/* --- Buttons --- */
+.btn-primary-custom {
+    background-color: var(--button-color);
+    border-color: var(--button-color);
+    color: var(--text-light);
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    transition: background-color 0.3s ease;
+}
+.btn-primary-custom:hover {
+    background-color: #265c95;
+    border-color: #265c95;
+    color: var(--text-light);
+}
+.btn-outline-primary-custom {
+    color: var(--text-light);
+    border-color: var(--text-light);
+    font-weight: 600;
+}
+.btn-outline-primary-custom:hover {
+    background-color: var(--text-light);
+    color: var(--button-color);
+}
+
+/* --- Navbar Customization --- */
+.navbar-custom {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+.navbar-custom .nav-link,
+.navbar-custom .navbar-brand {
+    color: var(--text-light) !important;
+    font-family: var(--text-heading);
+    font-weight: 500;
+}
+.navbar-custom .nav-link:hover {
+    color: var(--primary-color) !important;
+}
+.dropdown-menu {
+    background-color: var(--button-color);
+}
+.dropdown-item {
+    color: var(--text-light) !important;
+}
+.dropdown-item:hover {
+    background-color: #265c95;
+    color: var(--text-light) !important;
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    height: 90vh;
+    position: relative;
+    overflow: hidden;
+}
+.hero-banner-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: 2;
+}
+
+/* --- Process Blocks (01, 02, 03, 04) --- */
+.process-block {
+    position: relative;
+    padding: 1rem;
+    min-height: 150px;
+}
+.process-number {
+    position: absolute;
+    top: -20px;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    background-color: var(--button-color);
+    color: var(--text-light);
+    font-family: var(--text-heading);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+}
+.process-content-box {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 2rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.process-content-box p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* --- Before/After Titles --- */
+.before-after-title {
+    font-family: 'Poppins', cursive;
+    font-size: 3rem;
+    color: var(--primary-color);
+    font-weight: 400;
+}
+
+/* --- FAQ Accordion --- */
+.accordion-item {
+    background-color: #ffffff;
+    border: none;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+.accordion-button {
+    background-color: var(--text-light);
+    color: var(--text-dark);
+    font-family: var(--text-heading);
+    font-weight: 600;
+}
+.accordion-button:not(.collapsed) {
+    color: var(--button-color);
+    background-color: var(--secondary-bg);
+    box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.125);
+}
+.accordion-body {
+    background-color: var(--text-light);
+    color: var(--text-dark);
+    border-top: 1px solid #eee;
+}
+
+/* --- Footer --- */
+footer {
+    background-color: #212529;
+    color: var(--text-light);
+    padding: 3rem 0;
+}
+footer a {
+    color: var(--text-light);
+    text-decoration: none;
+}
+footer a:hover {
+    color: var(--primary-color);
+}
+.footer-heading {
+    color: var(--primary-color);
+    font-family: var(--text-heading);
+}
+
+/* --- Utility/Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .hero-section {
+        height: 60vh;
+    }
+    .display-4 {
+        font-size: 2.5rem;
+    }
+}
+
+.image-fill-container {
+    height: 100%;
+    min-height: 450px;
+    position: relative;
+    overflow: hidden;
+}
+
+.full-cover-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+
+
+/* Base Styles (No change needed) */
+.process-section { font-family: var(--text-paragraph); color: #1f2937; }
+.process-section .text-primary-blue { color: var(--primary-blue); font-weight:700; }
+
+/* Wrapper and Position (Using your desired fixed values) */
+.process-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 0 2rem;
+    min-height: 480px; 
+}
+.process-step {
+    position: absolute;
+    width: 380px; 
+    z-index: 3; 
+}
+.step-01 { top: 10px; left: 0; }
+.step-02 { top: 10px; right: 0; }
+.step-03 { bottom: 10px; left: 0; }
+.step-04 { bottom: 10px; right: 0; }
+
+/* Center Image (Using your desired fixed values) */
+.process-center-img {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 440px;
+    height: 440px;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(47,112,185,0.08);
+}
+.process-center-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display:block;
+    border-radius:50%;
+}
+
+/* Step Card Boxes (Using your desired fixed values) */
+.step-box {
+    position: relative;
+    /* Adjusted padding: Now includes top padding to push content below the badge */
+    padding: 50px 10px 20px 10px; 
+    text-align: left;
+    
+   
+    box-shadow: 0 8px 28px rgba(22, 28, 37, 0.06);
+    min-height: 180px;
+    min-width: 300px;
+}
+
+.step-box h5 {
+    font-family: var(--text-heading);
+    font-weight: 700;
+    font-size: 1.05rem;
+    margin: 0 0 0.45rem 0;
+}
+.light-box h5 { color: #0f1720; }
+.blue-box h5 { color: #fff; }
+
+.step-box p {
+    font-family: var(--text-paragraph);
+    font-size: 0.9rem;
+    margin: 0;
+    line-height: 1.4;
+    color: #59616a;
+}
+.blue-box p { color: rgba(255,255,255,0.95); }
+
+/* Color Variants (No change needed) */
+.light-box {
+    background: #ffffff;
+    border: 1px solid #1e77cf;
+}
+.blue-box {
+    background: var(--primary-color);
+}
+
+/* Step Badge (Updated with fixed width/height and correct border-radius) */
+.step-number{
+    position: absolute;
+    font-family: var(--text-heading);
+    font-weight: 800;
+    font-size: 1rem; 
+    width: 50px;
+    height: 50px;
+    display:flex;
+    top: -30px;
+    left: 30px;
+    align-items:center;
+    justify-content:center;
+    /* Removed border-radius to match the square badge in the image */
+    border-radius: 0; 
+    box-shadow: 0 6px 18px rgba(0,0,0,0.20); 
+    z-index: 4; 
+}
+
+/* Badge Color Variations - Corrected logic to match image */
+.badge-blue { 
+    background-color: var(--primary-blue);
+    color: #ffffff;
+}
+.badge-white {
+    background-color: #ffffff; 
+    color: var(--primary-blue);
+}
+
+.text-blue-main {
+    color: #009DDC; /* Blue color */
+    font-weight: 800;
+}
+
+/* shape-bl (Step 03): Bottom-Left corner cutout (where the badge is placed) */
+.shape-bl { 
+    border-bottom-left-radius: 0; /* Badge covers this corner */
+    border-top-left-radius: var(--radius-main);
+    border-top-right-radius: var(--radius-main);
+    border-bottom-right-radius: var(--radius-cutout) var(--radius-cutout); /* Cutout is bottom-right */
+}
+
+/* Responsive: stack for small screens (No change needed) */
+@media (max-width: 900px) {
+    .process-wrapper { min-height: auto; padding: 2rem 0; }
+    .process-step { 
+        position: static; 
+        width: 100%; 
+        max-width: 420px; 
+        margin: 0 auto 1.6rem;
+    }
+    .process-center-img { 
+        position: static; 
+        transform: none; 
+        width: 260px; 
+        height: 260px; 
+        margin: 0 auto 1.6rem; 
+        z-index: 1; 
+    }
+    
+    /* Reset badge position for stacked layout */
+    .step-number { top: 0; left: 0; right: auto; bottom: auto; }
+    .step-02 .step-number, .step-03 .step-number, .step-04 .step-number { top: 0; left: 0; right: auto; bottom: auto; }
+
+    /* Reset border radius for stacked layout to simple full rounding */
+    .shape-br, .shape-bl, .shape-tr, .shape-tl { border-radius: var(--radius-main); }
+}
+
+/* Custom class to force a portrait aspect ratio for the images */
+.img-portrait-wrapper {
+    /* Set a fixed height for the image wrapper */
+    height: 500px; /* Adjust this value (e.g., 400px, 500px) as needed for your desired height */
+    width: 400px;
+    /* Ensure no content overflows the fixed box */
+    overflow: hidden; 
+    
+    /* Display as flex to center the image if necessary, but mainly to control the image inside */
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    
+    /* Inherit border and shadow from the image, or apply them here */
+    border: 1px solid #dee2e6; /* Bootstrap border color */
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15); /* Bootstrap shadow */
+    border-radius: 0.25rem; /* Optional: adds subtle rounding */
+}
+
+.img-portrait-wrapper img {
+    /* Ensure the image covers the entire wrapper area */
+    width: 100%;
+    height: 100%;
+    
+    /* KEY: This property ensures the image is cropped to fit the wrapper without distortion. */
+    object-fit: cover;
+    
+    /* Remove any redundant styles applied via the img tag */
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Optional: Adjust column padding if images look too tall/close on large screens */
+.before-after-section .col-md-5 {
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Styling for the small tag with lines */
+.faq-header small.text-muted {
+    /* KEY: Use Flexbox to align the lines and text */
+    display: flex;
+    align-items: center; /* Vertically centers the line with the text */
+    justify-content: center;
+    
+    /* Optional: Add space below the small text */
+    margin-bottom: 0.5rem; 
+    
+    /* Use the text color (muted) for the line color */
+    color: var(--bs-text-muted, #3d80bb); 
+    font-size: 1rem; /* Adjust size if needed */
+}
+
+.faq-header small.text-muted::before,
+.faq-header small.text-muted::after {
+    content: '';
+    display: block;
+    width: 50px; /* The requested length of the line */
+    height: 1px; /* Thickness of the line */
+    background-color: currentColor; /* Inherits the color of the text (text-muted) */
+    margin: 0 10px; /* Space between the line and the text */
+}
+
+/* Add this CSS to your stylesheet */
+
+.text-muted.faq-header {
+    /* Sets the color, ensuring the lines inherit the same color (blue, based on the image) */
+    color: #009DDC; 
+    font-size: 0.95rem; 
+    font-weight: 500; 
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem; 
+
+    /* KEY: Use Flexbox to align the lines and text centrally */
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+}
+
+/* Create the 50px lines using pseudo-elements */
+.text-muted.faq-header::before,
+.text-muted.faq-header::after {
+    content: '';
+    display: block;
+    width: 50px; /* The requested 50px line length */
+    height: 1.5px; /* Line thickness */
+    background-color: currentColor; /* Inherits the blue color from the text */
+    margin: 0 12px; /* Space between the line and the "FAQ's" text */
+}
